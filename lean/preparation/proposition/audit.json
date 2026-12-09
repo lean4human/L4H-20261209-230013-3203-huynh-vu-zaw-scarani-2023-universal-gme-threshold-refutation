@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K = 3 and N = 2 are included. j n = 1 represents physical spin one half. An effective spin zero on one side of a cut remains possible.",
+      "clause": "ensemble-domain",
+      "conclusion": "The implication concerns any labelled ensemble in this domain, with no fixed composition or upper bound on the sum of spins.",
+      "definitions": "The natural number j n encodes twice the physical spin, and the product of the Fin (j n + 1) bases indexes the ensemble.",
+      "dependencies": "The proof obligation uses natural number arithmetic, Odd, Fin and the complex matrix model of the tensor-product basis.",
+      "hypotheses": "The assumptions Odd K, 3 ≤ K and 2 ≤ N match the protocol and the existence of nontrivial cuts. Every constituent spin is positive.",
+      "nonvacuity": "K = 3, N = 2 and both encoded spins equal to one satisfy all three domain restrictions.",
+      "quantifiers": "The target ranges over every allowed K, every N at least two, and every assignment of constituent spins before quantifying the state.",
+      "scope_and_credit": "The protocol comes from Huynh-Vu, Zaw and Scarani. The domain here is the unrestricted ensemble of their Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness allows zero eigenvalues, so rank-one states are included. Trace one excludes the zero matrix.",
+      "clause": "density-state",
+      "conclusion": "The implication applies to every density matrix on the tensor product, including both pure and mixed states.",
+      "definitions": "IsDensity is the conjunction of positive semidefiniteness and trace one as a complex scalar equality.",
+      "dependencies": "The clause uses Mathlib Matrix.PosSemidef and Matrix.trace. The product basis has a finite index type from the spin data.",
+      "hypotheses": "The basis index at each site has cardinality twice physical spin plus one. No purity or rank condition is imposed.",
+      "nonvacuity": "Each product basis contains a vector, and its projector is positive semidefinite and has trace one.",
+      "quantifiers": "The target quantifies all matrices rho on the basis determined by the chosen j and assumes IsDensity rho.",
+      "scope_and_credit": "The paper uses a state on the finite spin ensemble. The Lean definition expresses the standard finite-dimensional density condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the operator is the total x component. The last direction has k = K − 1 and the direction at 2π is not counted twice.",
+      "clause": "total-spin-directions",
+      "conclusion": "ensembleJ forms the cosine-weighted total x component plus the sine-weighted total y component for the specified direction.",
+      "definitions": "The angle is 2πk/K. Jx and Jy are the standard Hermitian spin components, embedded via identities on the other factors before summation.",
+      "dependencies": "Target lines 6–34 give the ladder matrices, angle and off-site identity deltas. Lines 36–73 give the Hermiticity witnesses.",
+      "hypotheses": "Each local space is the spin-j irreducible space. The code uses angular momentum in units of ℏ, whose positive scale preserves spectral signs.",
+      "nonvacuity": "The assumption K ≥ 3 makes the angle denominator positive and Fin K includes the initial direction.",
+      "quantifiers": "For each allowed ensemble and K, k ranges over Fin K and each collective component sums over every site.",
+      "scope_and_credit": "This encodes the total angular momentum of the paper’s precession protocol for any labelled ensemble and all K directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strictly negative, zero and strictly positive eigenvalues have respective weights zero, one half and one.",
+      "clause": "spectral-weight",
+      "conclusion": "The spectral operator multiplies each eigenvector by (1 + sgn(x))/2, including weight one half for a zero eigenvalue.",
+      "definitions": "positiveWeight returns one on positive inputs, one half on zero and zero on negative inputs. pos applies the rule by Hermitian spectral calculus.",
+      "dependencies": "Target lines 63–73 supply the Hermitian input for the finite-matrix functional calculus in lines 25–27.",
+      "hypotheses": "Each ensemble observable is Hermitian. Rescaling angular momentum by a positive ℏ leaves the sign and the zero eigenspace unchanged.",
+      "nonvacuity": "The scalar rule acts on the complete finite eigenbasis, and the Hermiticity proof makes it available at every measurement direction.",
+      "quantifiers": "The scalar rule applies to every real eigenvalue of every Hermitian directional observable.",
+      "scope_and_credit": "The half weight at zero follows the convention in the authors’ protocol and is used throughout the ensemble score.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor 1/K follows the sum over exactly K directions, including k = 0. A zero eigenvalue keeps its half weight in that sum.",
+      "clause": "averaged-score",
+      "conclusion": "For Hermitian rho and Q_K, conjugation of trace (rho Q_K) gives trace (Q_K rho), which is equal by cyclicity and hence real.",
+      "definitions": "ensembleQ is the average of the spectral operators. The real part of trace (rho * ensembleQ j K) in line 118 is the displayed score.",
+      "dependencies": "The definition uses pos and the directional Hermiticity witness. The target applies the complex matrix trace and then takes the real part.",
+      "hypotheses": "K ≥ 3 gives a nonzero denominator. The density matrix and the spectral average are Hermitian.",
+      "nonvacuity": "At K = 3 the average involves three well-defined Hermitian spectral operators on the same product basis.",
+      "quantifiers": "The sum takes each k from zero through K − 1 once and the resulting average is paired with the chosen density matrix.",
+      "scope_and_credit": "This is the paper’s exact expected quantum score and covers each state in the universal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The special branches apply at exactly K = 3 and K = 5. The first admissible value in the remaining branch is K = 7.",
+      "clause": "piecewise-threshold",
+      "conclusion": "The branches give 23/32, (69 + √181)/128, and one half of one plus c(K) times (K − 1)/(K + 1), in that order.",
+      "definitions": "The binomial coefficient uses upper index K − 1 and lower index (K − 1)/2, multiplied by the inverse power 2^(K − 1).",
+      "dependencies": "The threshold uses real arithmetic, Real.sqrt and Nat.choose. Lines 114–118 establish the odd domain and the strict comparison.",
+      "hypotheses": "On the allowed odd domain, natural subtraction K − 1 is exact and the natural division by two is integral.",
+      "nonvacuity": "Each branch occurs for an admissible integer, and the power of two and K + 1 denominators are positive.",
+      "quantifiers": "The threshold is a real function of K alone. Odd K ≥ 3 divides the domain into K = 3, K = 5 and odd K ≥ 7.",
+      "scope_and_credit": "The display in Result 4 supplies the definition used by Conjecture 3. Result 4 applies that definition with its own numerical tolerance and range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-weight terms are permitted. An empty mixture cannot meet the weight sum of one. A one-term product state is included.",
+      "clause": "separability-across-cut",
+      "conclusion": "A matrix is separable across the fixed cut exactly when its entries equal the stated normalized convex mixture of tensor-product states.",
+      "definitions": "The two local-side matrices act on the product bases indexed by S and its complement. Entrywise multiplication of their entries represents their tensor product.",
+      "dependencies": "This uses finite sums, the Finset complement, product-basis restrictions and the density predicate for both factors.",
+      "hypotheses": "The real weights sum to one and each side matrix satisfies IsDensity. SpinGME supplies nonemptiness of the two sides wherever it uses this helper.",
+      "nonvacuity": "For a nontrivial cut, any density matrix on each side yields a witness using one term of weight one.",
+      "quantifiers": "For a given side S, the clause quantifies a finite number of terms, their nonnegative real weights and one pair of local-side density matrices per term.",
+      "scope_and_credit": "The factorization is the paper’s fixed-cut separability. Each side may itself contain an arbitrary state on all sites assigned to that side.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-term mixture detects every state separable across a single nontrivial cut. With two sites the condition reduces to ordinary bipartite entanglement.",
+      "clause": "genuine-multipartite-entanglement",
+      "conclusion": "The predicate excludes any normalized convex sum of cut-separable states, with each term free to choose its bipartition.",
+      "definitions": "Each term is separable across its assigned cut. Repeated occurrences of one cut can be grouped because separability across a fixed cut is convex.",
+      "dependencies": "SpinGME uses IsDensity, SeparableAcross, finite sums and Finset complement. Its matrix equality records the whole convex decomposition.",
+      "hypotheses": "Both sides of every chosen cut are nonempty, the weights are nonnegative and sum to one, and each summand is a density matrix.",
+      "nonvacuity": "There is a singleton cut with nonempty complement whenever N ≥ 2, and a product density gives a concrete decomposition on that cut.",
+      "quantifiers": "SpinGME negates existence of finitely many terms, with a set of sites S r and density sigma r for each index r.",
+      "scope_and_credit": "The authors define genuine multipartite entanglement through mixtures across eligible cuts, matching this use of term-specific bipartitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the threshold is outside the antecedent. The universal claim includes all odd K ≥ 3 and in particular K = 3.",
+      "clause": "universal-strict-implication",
+      "conclusion": "The paper’s question is represented by the positive implication, giving a proposition whose negation can be submitted as a disproof.",
+      "definitions": "The antecedent compares the real trace score with conjecturedThreshold K, and the conclusion is the SpinGME predicate for the same state.",
+      "dependencies": "The claim combines the earlier definitions in frozen Target.lean. The separately cited upstream declaration supplies the negation of its corresponding claim.",
+      "hypotheses": "The domain assumes odd K ≥ 3, N ≥ 2, positive constituent spins and density normalization. The score must strictly exceed the threshold.",
+      "nonvacuity": "The cited upstream witness uses K = 3 and three positive-spin sites and satisfies the density and strict score premises.",
+      "quantifiers": "The target universally quantifies K, N, all labelled spin assignments and all states after imposing the respective domain hypotheses.",
+      "scope_and_credit": "Huynh-Vu, Zaw and Scarani posed Conjecture 3 in the cited paper version. The proposed administrator proof cites TrureTuring for the formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2595e6fed30bd5eca9aba561657bdb6c6a002aa6149eb1cf1b3f4ce5f8521b6",
+  "repository": "lean4human/L4H-20261209-230013-3203-huynh-vu-zaw-scarani-2023-universal-gme-threshold-refutation",
+  "reviewer_operation": "site-review-_k8i_KOyYW4Mu5dVSWvWijNc_MRQem-AVLIUOxle0xQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine anchored clauses cover all quantified protocol and state data, the angular observables, the spectral convention, the score, the three threshold cases, both levels of convex separability, and the direction of Conjecture 3. They are corroborated by the bilingual publication fields and arXiv:2311.00806v2, pp. 2, 3–4 and 9. Result 4 is the threshold definition citation and has distinct stated range and tolerance.",
+  "source_digest": "7762e3c90433ab7d5b7767f0710bc119a10bc1c39a912eb10e36f9a8eab291c4",
+  "target_id": "proposition"
+}
