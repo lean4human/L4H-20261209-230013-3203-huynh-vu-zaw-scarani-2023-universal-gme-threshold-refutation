@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-230013-3203-huynh-vu-zaw-scarani-2023-universal-gme-threshold-refutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the spin ensemble and state specified in the assumptions, let $J_x$ and $J_y$ be the total spin components, obtained by summing the corresponding local components tensored with identities on the other sites. For $k=0,\\ldots,K-1$ define\n$$\nJ_k=\\cos(2\\pi k/K)J_x+\\sin(2\\pi k/K)J_y,\\qquad\nQ_K=\\frac1K\\sum_{k=0}^{K-1}\\operatorname{pos}(J_k),\\qquad\nP_K=\\operatorname{Re}\\operatorname{tr}(\\rho Q_K).\n$$\nHere $\\operatorname{pos}(J_k)$ acts on an eigenvector with eigenvalue $x$ by the weight $(1+\\operatorname{sgn}(x))/2$, with $\\operatorname{sgn}(0)=0$. Define the threshold by\n\n$$\nP_K^{\\mathrm{conj}}=\n\\begin{cases}\n\\dfrac{23}{32}, & K=3,\\\\[4pt]\n\\dfrac{69+\\sqrt{181}}{128}, & K=5,\\\\[4pt]\n\\dfrac12\\left[1+2^{-(K-1)}\\binom{K-1}{(K-1)/2}\\dfrac{K-1}{K+1}\\right], & K\\ge 7.\n\\end{cases}\n$$\n\nDoes $P_K>P_K^{\\mathrm{conj}}$ imply that $\\rho$ is genuinely multipartite entangled for every such $K$, spin ensemble and state? Genuine multipartite entanglement means that $\\rho$ admits no finite convex decomposition into states separable across nontrivial bipartitions. Each term may use a different bipartition. A state separable across a fixed bipartition is a finite convex mixture of products of density matrices on the two sides.",
+          "title": "Huynh-Vu–Zaw–Scarani Conjecture 3 on a universal threshold for genuine multipartite entanglement",
+          "value": "A universal threshold would certify genuine multipartite entanglement from the precession score without knowing the constituent spins."
+        },
+        "zh": {
+          "statement": "对假设中的自旋系综和量子态，令 $J_x$、$J_y$ 为总自旋分量。每个总分量由相应的局部分量求和得到，局部算符在其余粒子的位置上作用为恒等算符。对 $k=0,\\ldots,K-1$，定义\n$$\nJ_k=\\cos(2\\pi k/K)J_x+\\sin(2\\pi k/K)J_y,\\qquad\nQ_K=\\frac1K\\sum_{k=0}^{K-1}\\operatorname{pos}(J_k),\\qquad\nP_K=\\operatorname{Re}\\operatorname{tr}(\\rho Q_K).\n$$\n对本征值为 $x$ 的本征向量，$\\operatorname{pos}(J_k)$ 乘以权重 $(1+\\operatorname{sgn}(x))/2$，其中 $\\operatorname{sgn}(0)=0$。阈值定义为\n\n$$\nP_K^{\\mathrm{conj}}=\n\\begin{cases}\n\\dfrac{23}{32}, & K=3,\\\\[4pt]\n\\dfrac{69+\\sqrt{181}}{128}, & K=5,\\\\[4pt]\n\\dfrac12\\left[1+2^{-(K-1)}\\binom{K-1}{(K-1)/2}\\dfrac{K-1}{K+1}\\right], & K\\ge 7.\n\\end{cases}\n$$\n\n对每个这样的 $K$、系综和量子态，$P_K>P_K^{\\mathrm{conj}}$ 是否蕴含 $\\rho$ 具有真多体纠缠？真多体纠缠指 $\\rho$ 无法写成在非平凡二分下可分的状态的有限凸组合。组合中的各项可以使用不同的二分。关于某个固定二分可分，指该状态是二分两侧密度矩阵的张量积的有限凸组合。",
+          "title": "Huynh-Vu、Zaw 与 Scarani 猜想 3 的真多体纠缠通用进动阈值",
+          "value": "如果通用阈值成立，即可仅凭进动测量的得分认证真多体纠缠，无需知道各粒子的自旋。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Khoi-Nguyen Huynh-Vu",
+          "Lin Htoo Zaw",
+          "Valerio Scarani"
+        ],
+        "locator": "arXiv:2311.00806v2, § III.D.2, Conjecture 3 and the definition of the threshold in Result 4, p. 9.",
+        "path": "README.md",
+        "prior_credit": "Huynh-Vu, Zaw, and Scarani proposed the universal implication in Conjecture 3. The cited TrureTuring result refutes it with a spin-half singlet pair tensored with a spin-3/2 state. At K = 3 the state is separable across the pair–rest cut and scores 3/4, exceeding 23/32.",
+        "revision": "bd22810f8afef99dbb98b31a7265dcbbed268f56",
+        "sha256": "7762e3c90433ab7d5b7767f0710bc119a10bc1c39a912eb10e36f9a8eab291c4"
+      },
+      "state": "preparing",
+      "target_digest": "4ed4b24ba0ff7be8c5c606e3fa84e619b49a5896ad5604f4f62acfd0ac88a963"
+    }
+  }
 }
