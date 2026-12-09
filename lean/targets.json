@@ -24,6 +24,30 @@
           "value": "如果通用阈值成立，即可仅凭进动测量的得分认证真多体纠缠，无需知道各粒子的自旋。"
         }
       },
+      "review": {
+        "boundary_cases": "K = 3 and K = 5 use distinct thresholds. Odd K ≥ 7 uses the binomial branch. N = 2, physical spin one half and zero eigenvalues are included.",
+        "correspondence": {
+          "conclusion": "Strict exceedance of the conjectured score threshold entails that the chosen state has no convex decomposition into states separable across nontrivial cuts.",
+          "correspondence": "The product of finite spin bases, the collective operator, half weight at zero, trace score and the two levels of convex mixture implement the frozen wording.",
+          "definitions": "Equations (1)–(5) specify the angle, collective observable and spectral score. Section III defines separability across one cut and genuine multipartite entanglement.",
+          "hypotheses": "Quantify all odd K ≥ 3, N ≥ 2, positive half-integer multiples for the labelled site spins and all density states on the full tensor product.",
+          "reviewer": "site-review-_k8i_KOyYW4Mu5dVSWvWijNc_MRQem-AVLIUOxle0xQ",
+          "scope": "The target registers Conjecture 3 as a historical open question in the cited version. The range and tolerance of the adjacent Result 4 belong to that result.",
+          "source_statement": "ArXiv:2311.00806v2, p. 9, § III.D.2 gives the universal assertion as Conjecture 3 and defines its threshold in Result 4."
+        },
+        "dependencies": "The frozen target imports Mathlib and contains its own ensemble and GME definitions. The proposed disproof imports the separately pinned TrureTuring module.",
+        "domains": "Natural K and N, positive twice-spin labels, finite complex matrices, and real weights and scores realize the paper’s ensemble model.",
+        "evidence": {
+          "audit_sha256": "cccd8b6e8d3f8edecc4d04ebf9e5a8348ff46ccde321be77b4cfecd8a41f8d01",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2595e6fed30bd5eca9aba561657bdb6c6a002aa6149eb1cf1b3f4ce5f8521b6"
+        },
+        "nonvacuity": "Product-basis projectors are density matrices. The cited K = 3 witness is a density matrix with strict score exceedance and a nontrivial separable cut.",
+        "preparer": "site-publication-bd22810f8afef99dbb98b31a7265dcbbed268f56",
+        "reviewer": "site-review-_k8i_KOyYW4Mu5dVSWvWijNc_MRQem-AVLIUOxle0xQ",
+        "source_sha256": "7762e3c90433ab7d5b7767f0710bc119a10bc1c39a912eb10e36f9a8eab291c4",
+        "target_digest": "4ed4b24ba0ff7be8c5c606e3fa84e619b49a5896ad5604f4f62acfd0ac88a963"
+      },
       "source": {
         "authors": [
           "Khoi-Nguyen Huynh-Vu",
@@ -36,7 +60,7 @@
         "revision": "bd22810f8afef99dbb98b31a7265dcbbed268f56",
         "sha256": "7762e3c90433ab7d5b7767f0710bc119a10bc1c39a912eb10e36f9a8eab291c4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ed4b24ba0ff7be8c5c606e3fa84e619b49a5896ad5604f4f62acfd0ac88a963"
     }
   }
