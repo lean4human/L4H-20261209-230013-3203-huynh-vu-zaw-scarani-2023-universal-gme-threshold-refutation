@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K\\ge 3$ be odd and $N\\ge 2$. The $N$ labelled particles have arbitrary fixed spins $j_n\\in\\{\\tfrac12,1,\\tfrac32,\\ldots\\}$.",
+      "id": "ensemble-domain",
+      "lean_fragment": "  ∀ (K : ℕ), Odd K → 3 ≤ K → ∀ (N : ℕ), 2 ≤ N →\n    ∀ (j : Fin N → ℕ), (∀ n, 1 ≤ j n) →\n    ∀ (rho : Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho$ is any positive semidefinite matrix of trace $1$ on $\\bigotimes_{n=1}^N\\mathbb C^{2j_n+1}$.",
+      "id": "density-state",
+      "lean_fragment": "def HVZSPrecession.IsDensity {ι : Type*} [Fintype ι] (ρ : Matrix ι ι ℂ) : Prop :=\n  ρ.PosSemidef ∧ trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the spin ensemble and state specified in the assumptions, let $J_x$ and $J_y$ be the total spin components, obtained by summing the corresponding local components tensored with identities on the other sites. For $k=0,\\ldots,K-1$ define\n$$\nJ_k=\\cos(2\\pi k/K)J_x+\\sin(2\\pi k/K)J_y,\\qquad\nQ_K=\\frac1K\\sum_{k=0}^{K-1}\\operatorname{pos}(J_k),\\qquad\nP_K=\\operatorname{Re}\\operatorname{tr}(\\rho Q_K).\n$$",
+      "id": "total-spin-directions",
+      "lean_fragment": "/-- Total angular momentum along the `k`-th measurement direction. -/\nnoncomputable def HVZSPrecession.ensembleJ {N : ℕ} (j : Fin N → ℕ) (K : ℕ) (k : Fin K) :\n    Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ :=\n  (Real.cos (HVZSPrecession.theta K k) : ℂ) •\n      ∑ n, HVZSPrecession.siteOperator j n (HVZSPrecession.Jx (j n)) +\n    (Real.sin (HVZSPrecession.theta K k) : ℂ) •\n      ∑ n, HVZSPrecession.siteOperator j n (HVZSPrecession.Jy (j n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{pos}(J_k)$ acts on an eigenvector with eigenvalue $x$ by the weight $(1+\\operatorname{sgn}(x))/2$, with $\\operatorname{sgn}(0)=0$.",
+      "id": "spectral-weight",
+      "lean_fragment": "noncomputable def HVZSPrecession.positiveWeight (x : ℝ) : ℝ :=\n  if 0 < x then 1 else if x = 0 then 1 / 2 else 0\n\nnoncomputable def HVZSPrecession.pos {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {H : Matrix ι ι ℂ} (h : H.IsHermitian) : Matrix ι ι ℂ :=\n  h.cfc HVZSPrecession.positiveWeight",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nJ_k=\\cos(2\\pi k/K)J_x+\\sin(2\\pi k/K)J_y,\\qquad\nQ_K=\\frac1K\\sum_{k=0}^{K-1}\\operatorname{pos}(J_k),\\qquad\nP_K=\\operatorname{Re}\\operatorname{tr}(\\rho Q_K).\n$$",
+      "id": "averaged-score",
+      "lean_fragment": "/-- Equation (3), including weight one half on the zero eigenspace. -/\nnoncomputable def HVZSPrecession.ensembleQ {N : ℕ} (j : Fin N → ℕ) (K : ℕ) :\n    Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ :=\n  (1 / K : ℂ) • ∑ k : Fin K, HVZSPrecession.pos (HVZSPrecession.ensemble_hermitian j K k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_K^{\\mathrm{conj}}=\n\\begin{cases}\n\\dfrac{23}{32}, & K=3,\\\\[4pt]\n\\dfrac{69+\\sqrt{181}}{128}, & K=5,\\\\[4pt]\n\\dfrac12\\left[1+2^{-(K-1)}\\binom{K-1}{(K-1)/2}\\dfrac{K-1}{K+1}\\right], & K\\ge 7.\n\\end{cases}\n$$",
+      "id": "piecewise-threshold",
+      "lean_fragment": "noncomputable def HVZSPrecession.c (K : ℕ) : ℝ :=\n  ((2 : ℝ) ^ (K - 1))⁻¹ * (Nat.choose (K - 1) ((K - 1) / 2) : ℝ)\n\n/-- The piecewise threshold used in Conjecture 3. -/\nnoncomputable def HVZSPrecession.conjecturedThreshold (K : ℕ) : ℝ :=\n  if K = 3 then 23 / 32 else if K = 5 then (69 + Real.sqrt 181) / 128\n    else 1 / 2 * (1 + HVZSPrecession.c K * (K - 1 : ℕ) / (K + 1 : ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state separable across a fixed bipartition is a finite convex mixture of products of density matrices on the two sides.",
+      "id": "separability-across-cut",
+      "lean_fragment": "/-- A finite convex mixture of products of density matrices across a fixed cut. -/\ndef HVZSPrecession.SeparableAcross {N : ℕ} (j : Fin N → ℕ) (S : Finset (Fin N))\n    (rho : Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ) : Prop :=\n  ∃ (m : ℕ) (p : Fin m → ℝ)\n    (A : Fin m → Matrix (∀ n : S, Fin (j n + 1)) (∀ n : S, Fin (j n + 1)) ℂ)\n    (B : Fin m → Matrix (∀ n : ↥Sᶜ, Fin (j n + 1)) (∀ n : ↥Sᶜ, Fin (j n + 1)) ℂ),\n    (∀ r, 0 ≤ p r) ∧ (∑ r, p r) = 1 ∧\n    (∀ r, HVZSPrecession.IsDensity (A r) ∧ HVZSPrecession.IsDensity (B r)) ∧\n    ∀ x y, rho x y = ∑ r, (p r : ℂ) *\n      A r (fun n => x n) (fun n => y n) * B r (fun n => x n) (fun n => y n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genuine multipartite entanglement means that $\\rho$ admits no finite convex decomposition into states separable across nontrivial bipartitions. Each term may use a different bipartition.",
+      "id": "genuine-multipartite-entanglement",
+      "lean_fragment": "/-- Genuine multipartite entanglement excludes convex mixtures over nontrivial cuts. -/\ndef HVZSPrecession.SpinGME {N : ℕ} (j : Fin N → ℕ)\n    (rho : Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ) : Prop :=\n  ¬ ∃ (m : ℕ) (p : Fin m → ℝ) (S : Fin m → Finset (Fin N))\n    (sigma : Fin m → Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ),\n    (∀ r, 0 ≤ p r) ∧ (∑ r, p r) = 1 ∧\n    (∀ r, (S r).Nonempty ∧ ((S r)ᶜ).Nonempty ∧\n      HVZSPrecession.IsDensity (sigma r) ∧ HVZSPrecession.SeparableAcross j (S r) (sigma r)) ∧\n    rho = ∑ r, (p r : ℂ) • sigma r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $P_K>P_K^{\\mathrm{conj}}$ imply that $\\rho$ is genuinely multipartite entangled for every such $K$, spin ensemble and state?",
+      "id": "universal-strict-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K : ℕ), Odd K → 3 ≤ K → ∀ (N : ℕ), 2 ≤ N →\n    ∀ (j : Fin N → ℕ), (∀ n, 1 ≤ j n) →\n    ∀ (rho : Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ),\n    HVZSPrecession.IsDensity rho →\n    HVZSPrecession.conjecturedThreshold K < (trace (rho * HVZSPrecession.ensembleQ j K)).re →\n    HVZSPrecession.SpinGME j rho",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd22810f8afef99dbb98b31a7265dcbbed268f56",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the exact universal implication using a finite spin representation, the Hermitian spectral score and convex decompositions across nontrivial cuts.",
+      "credit": "Khoi-Nguyen Huynh-Vu, Lin Htoo Zaw and Valerio Scarani posed Conjecture 3 in the cited arXiv version. TrureTuring supplies the separately cited formal refutation.",
+      "motivation": "The conjecture asks whether total-angular-momentum measurements can certify genuine multipartite entanglement by a universal threshold even when the constituent spins are unknown.",
+      "statement": "For the spin ensemble and state specified in the assumptions, let $J_x$ and $J_y$ be the total spin components, obtained by summing the corresponding local components tensored with identities on the other sites. For $k=0,\\ldots,K-1$ define\n$$\nJ_k=\\cos(2\\pi k/K)J_x+\\sin(2\\pi k/K)J_y,\\qquad\nQ_K=\\frac1K\\sum_{k=0}^{K-1}\\operatorname{pos}(J_k),\\qquad\nP_K=\\operatorname{Re}\\operatorname{tr}(\\rho Q_K).\n$$\nHere $\\operatorname{pos}(J_k)$ acts on an eigenvector with eigenvalue $x$ by the weight $(1+\\operatorname{sgn}(x))/2$, with $\\operatorname{sgn}(0)=0$. Define the threshold by\n\n$$\nP_K^{\\mathrm{conj}}=\n\\begin{cases}\n\\dfrac{23}{32}, & K=3,\\\\[4pt]\n\\dfrac{69+\\sqrt{181}}{128}, & K=5,\\\\[4pt]\n\\dfrac12\\left[1+2^{-(K-1)}\\binom{K-1}{(K-1)/2}\\dfrac{K-1}{K+1}\\right], & K\\ge 7.\n\\end{cases}\n$$\n\nDoes $P_K>P_K^{\\mathrm{conj}}$ imply that $\\rho$ is genuinely multipartite entangled for every such $K$, spin ensemble and state? Genuine multipartite entanglement means that $\\rho$ admits no finite convex decomposition into states separable across nontrivial bipartitions. Each term may use a different bipartition. A state separable across a fixed bipartition is a finite convex mixture of products of density matrices on the two sides.",
+      "title": "Huynh-Vu–Zaw–Scarani Conjecture 3 on a universal threshold for genuine multipartite entanglement"
+    },
+    "zh": {
+      "contribution": "冻结目标以有限维自旋表示、厄米算符的谱得分及不同非平凡二分上的凸分解，表达原猜想的全称蕴含。",
+      "credit": "猜想 3 出自 Khoi-Nguyen Huynh-Vu、Lin Htoo Zaw 与 Valerio Scarani。形式化否证引用单独列出的 TrureTuring 声明。",
+      "motivation": "当各粒子的自旋未知时，原猜想问能否仅凭总角动量的进动测量得分及一个通用阈值认证真多体纠缠。",
+      "statement": "对假设中的自旋系综和量子态，令 $J_x$、$J_y$ 为总自旋分量。每个总分量由相应的局部分量求和得到，局部算符在其余粒子的位置上作用为恒等算符。对 $k=0,\\ldots,K-1$，定义\n$$\nJ_k=\\cos(2\\pi k/K)J_x+\\sin(2\\pi k/K)J_y,\\qquad\nQ_K=\\frac1K\\sum_{k=0}^{K-1}\\operatorname{pos}(J_k),\\qquad\nP_K=\\operatorname{Re}\\operatorname{tr}(\\rho Q_K).\n$$\n对本征值为 $x$ 的本征向量，$\\operatorname{pos}(J_k)$ 乘以权重 $(1+\\operatorname{sgn}(x))/2$，其中 $\\operatorname{sgn}(0)=0$。阈值定义为\n\n$$\nP_K^{\\mathrm{conj}}=\n\\begin{cases}\n\\dfrac{23}{32}, & K=3,\\\\[4pt]\n\\dfrac{69+\\sqrt{181}}{128}, & K=5,\\\\[4pt]\n\\dfrac12\\left[1+2^{-(K-1)}\\binom{K-1}{(K-1)/2}\\dfrac{K-1}{K+1}\\right], & K\\ge 7.\n\\end{cases}\n$$\n\n对每个这样的 $K$、系综和量子态，$P_K>P_K^{\\mathrm{conj}}$ 是否蕴含 $\\rho$ 具有真多体纠缠？真多体纠缠指 $\\rho$ 无法写成在非平凡二分下可分的状态的有限凸组合。组合中的各项可以使用不同的二分。关于某个固定二分可分，指该状态是二分两侧密度矩阵的张量积的有限凸组合。",
+      "title": "Huynh-Vu、Zaw 与 Scarani 猜想 3 的真多体纠缠通用进动阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-230013-3203-huynh-vu-zaw-scarani-2023-universal-gme-threshold-refutation",
+  "review_scope": {
+    "boundary_cases": "K = 3 and K = 5 use distinct thresholds. Odd K ≥ 7 uses the binomial branch. N = 2, physical spin one half and zero eigenvalues are included.",
+    "correspondence": {
+      "conclusion": "Strict exceedance of the conjectured score threshold entails that the chosen state has no convex decomposition into states separable across nontrivial cuts.",
+      "correspondence": "The product of finite spin bases, the collective operator, half weight at zero, trace score and the two levels of convex mixture implement the frozen wording.",
+      "definitions": "Equations (1)–(5) specify the angle, collective observable and spectral score. Section III defines separability across one cut and genuine multipartite entanglement.",
+      "hypotheses": "Quantify all odd K ≥ 3, N ≥ 2, positive half-integer multiples for the labelled site spins and all density states on the full tensor product.",
+      "reviewer": "site-review-_k8i_KOyYW4Mu5dVSWvWijNc_MRQem-AVLIUOxle0xQ",
+      "scope": "The target registers Conjecture 3 as a historical open question in the cited version. The range and tolerance of the adjacent Result 4 belong to that result.",
+      "source_statement": "ArXiv:2311.00806v2, p. 9, § III.D.2 gives the universal assertion as Conjecture 3 and defines its threshold in Result 4."
+    },
+    "dependencies": "The frozen target imports Mathlib and contains its own ensemble and GME definitions. The proposed disproof imports the separately pinned TrureTuring module.",
+    "domains": "Natural K and N, positive twice-spin labels, finite complex matrices, and real weights and scores realize the paper’s ensemble model.",
+    "nonvacuity": "Product-basis projectors are density matrices. The cited K = 3 witness is a density matrix with strict score exceedance and a nontrivial separable cut.",
+    "preparer": "site-publication-bd22810f8afef99dbb98b31a7265dcbbed268f56",
+    "reviewer": "site-review-_k8i_KOyYW4Mu5dVSWvWijNc_MRQem-AVLIUOxle0xQ",
+    "source_sha256": "7762e3c90433ab7d5b7767f0710bc119a10bc1c39a912eb10e36f9a8eab291c4",
+    "target_digest": "4ed4b24ba0ff7be8c5c606e3fa84e619b49a5896ad5604f4f62acfd0ac88a963"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Khoi-Nguyen Huynh-Vu",
+      "Lin Htoo Zaw",
+      "Valerio Scarani"
+    ],
+    "locator": "arXiv:2311.00806v2, § III.D.2, Conjecture 3 and the definition of the threshold in Result 4, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Huynh-Vu, Zaw, and Scarani proposed the universal implication in Conjecture 3. The cited TrureTuring result refutes it with a spin-half singlet pair tensored with a spin-3/2 state. At K = 3 the state is separable across the pair–rest cut and scores 3/4, exceeding 23/32.",
+    "revision": "bd22810f8afef99dbb98b31a7265dcbbed268f56",
+    "sha256": "7762e3c90433ab7d5b7767f0710bc119a10bc1c39a912eb10e36f9a8eab291c4"
+  },
+  "source_digest": "7762e3c90433ab7d5b7767f0710bc119a10bc1c39a912eb10e36f9a8eab291c4",
+  "sources": {
+    "README.md": {
+      "sha256": "7762e3c90433ab7d5b7767f0710bc119a10bc1c39a912eb10e36f9a8eab291c4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Complex\nopen scoped BigOperators Matrix ComplexOrder\n\n/-- A site of physical spin `n / 2`, with its basis ordered from highest to lowest weight. -/\nnoncomputable def HVZSPrecession.Jplus (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  fun i r =>\n    let j : ℝ := (n : ℝ) / 2\n    let m : ℝ := j - r.val\n    if i.val + 1 = r.val then (Real.sqrt (j * (j + 1) - m * (m + 1)) : ℂ) else 0\n\nnoncomputable def HVZSPrecession.Jx (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / 2 : ℂ) • (HVZSPrecession.Jplus n + (HVZSPrecession.Jplus n)ᴴ)\n\nnoncomputable def HVZSPrecession.Jy (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / (2 * I) : ℂ) • (HVZSPrecession.Jplus n - (HVZSPrecession.Jplus n)ᴴ)\n\nnoncomputable def HVZSPrecession.theta (K : ℕ) (k : Fin K) : ℝ :=\n  2 * Real.pi * k.val / K\n\nnoncomputable def HVZSPrecession.positiveWeight (x : ℝ) : ℝ :=\n  if 0 < x then 1 else if x = 0 then 1 / 2 else 0\n\nnoncomputable def HVZSPrecession.pos {ι : Type*} [Fintype ι] [DecidableEq ι]\n    {H : Matrix ι ι ℂ} (h : H.IsHermitian) : Matrix ι ι ℂ :=\n  h.cfc HVZSPrecession.positiveWeight\n\n/-- A local observable tensored with the identity at every other site. -/\nnoncomputable def HVZSPrecession.siteOperator {N : ℕ} (j : Fin N → ℕ) (n : Fin N)\n    (A : Matrix (Fin (j n + 1)) (Fin (j n + 1)) ℂ) :\n    Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ :=\n  fun x y => A (x n) (y n) * ∏ r ∈ Finset.univ.erase n,\n    if x r = y r then 1 else 0\n\nprivate theorem HVZSPrecession.site_hermitian {N : ℕ} (j : Fin N → ℕ) (n : Fin N)\n    (A : Matrix (Fin (j n + 1)) (Fin (j n + 1)) ℂ) (hA : A.IsHermitian) :\n    (HVZSPrecession.siteOperator j n A).IsHermitian := by\n  ext x y\n  have he : star (A (y n) (x n)) = A (x n) (y n) :=\n    congrArg (fun M : Matrix _ _ ℂ => M (x n) (y n)) hA.eq\n  simp [conjTranspose_apply, HVZSPrecession.siteOperator, map_mul, map_prod, he, eq_comm]\n\nprivate theorem HVZSPrecession.spin_hermitian (n : ℕ) :\n    (HVZSPrecession.Jx n).IsHermitian ∧ (HVZSPrecession.Jy n).IsHermitian := by\n  constructor\n  · exact (isHermitian_add_transpose_self (HVZSPrecession.Jplus n)).smul (by simp)\n  · change ((1 / (2 * I) : ℂ) • (HVZSPrecession.Jplus n - (HVZSPrecession.Jplus n)ᴴ))ᴴ = _\n    rw [conjTranspose_smul, conjTranspose_sub, conjTranspose_conjTranspose]\n    have hc : star (1 / (2 * I) : ℂ) = -(1 / (2 * I) : ℂ) := by simp\n    rw [hc, ← neg_sub (HVZSPrecession.Jplus n) (HVZSPrecession.Jplus n)ᴴ, neg_smul, smul_neg,\n      neg_neg]\n    rfl\n\n/-- Total angular momentum along the `k`-th measurement direction. -/\nnoncomputable def HVZSPrecession.ensembleJ {N : ℕ} (j : Fin N → ℕ) (K : ℕ) (k : Fin K) :\n    Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ :=\n  (Real.cos (HVZSPrecession.theta K k) : ℂ) •\n      ∑ n, HVZSPrecession.siteOperator j n (HVZSPrecession.Jx (j n)) +\n    (Real.sin (HVZSPrecession.theta K k) : ℂ) •\n      ∑ n, HVZSPrecession.siteOperator j n (HVZSPrecession.Jy (j n))\n\nprivate theorem HVZSPrecession.ensemble_hermitian {N : ℕ} (j : Fin N → ℕ) (K : ℕ)\n    (k : Fin K) : (HVZSPrecession.ensembleJ j K k).IsHermitian := by\n  apply Matrix.IsHermitian.add\n  · apply Matrix.IsHermitian.smul\n    · exact isSelfAdjoint_sum _ (fun n _ =>\n        HVZSPrecession.site_hermitian j n _ (HVZSPrecession.spin_hermitian _).1)\n    · simp only [isSelfAdjoint_iff, Complex.star_def, Complex.conj_ofReal]\n  · apply Matrix.IsHermitian.smul\n    · exact isSelfAdjoint_sum _ (fun n _ =>\n        HVZSPrecession.site_hermitian j n _ (HVZSPrecession.spin_hermitian _).2)\n    · simp only [isSelfAdjoint_iff, Complex.star_def, Complex.conj_ofReal]\n\n/-- Equation (3), including weight one half on the zero eigenspace. -/\nnoncomputable def HVZSPrecession.ensembleQ {N : ℕ} (j : Fin N → ℕ) (K : ℕ) :\n    Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ :=\n  (1 / K : ℂ) • ∑ k : Fin K, HVZSPrecession.pos (HVZSPrecession.ensemble_hermitian j K k)\n\nnoncomputable def HVZSPrecession.c (K : ℕ) : ℝ :=\n  ((2 : ℝ) ^ (K - 1))⁻¹ * (Nat.choose (K - 1) ((K - 1) / 2) : ℝ)\n\n/-- The piecewise threshold used in Conjecture 3. -/\nnoncomputable def HVZSPrecession.conjecturedThreshold (K : ℕ) : ℝ :=\n  if K = 3 then 23 / 32 else if K = 5 then (69 + Real.sqrt 181) / 128\n    else 1 / 2 * (1 + HVZSPrecession.c K * (K - 1 : ℕ) / (K + 1 : ℕ))\n\ndef HVZSPrecession.IsDensity {ι : Type*} [Fintype ι] (ρ : Matrix ι ι ℂ) : Prop :=\n  ρ.PosSemidef ∧ trace ρ = 1\n\n/-- A finite convex mixture of products of density matrices across a fixed cut. -/\ndef HVZSPrecession.SeparableAcross {N : ℕ} (j : Fin N → ℕ) (S : Finset (Fin N))\n    (rho : Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ) : Prop :=\n  ∃ (m : ℕ) (p : Fin m → ℝ)\n    (A : Fin m → Matrix (∀ n : S, Fin (j n + 1)) (∀ n : S, Fin (j n + 1)) ℂ)\n    (B : Fin m → Matrix (∀ n : ↥Sᶜ, Fin (j n + 1)) (∀ n : ↥Sᶜ, Fin (j n + 1)) ℂ),\n    (∀ r, 0 ≤ p r) ∧ (∑ r, p r) = 1 ∧\n    (∀ r, HVZSPrecession.IsDensity (A r) ∧ HVZSPrecession.IsDensity (B r)) ∧\n    ∀ x y, rho x y = ∑ r, (p r : ℂ) *\n      A r (fun n => x n) (fun n => y n) * B r (fun n => x n) (fun n => y n)\n\n/-- Genuine multipartite entanglement excludes convex mixtures over nontrivial cuts. -/\ndef HVZSPrecession.SpinGME {N : ℕ} (j : Fin N → ℕ)\n    (rho : Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ) : Prop :=\n  ¬ ∃ (m : ℕ) (p : Fin m → ℝ) (S : Fin m → Finset (Fin N))\n    (sigma : Fin m → Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ),\n    (∀ r, 0 ≤ p r) ∧ (∑ r, p r) = 1 ∧\n    (∀ r, (S r).Nonempty ∧ ((S r)ᶜ).Nonempty ∧\n      HVZSPrecession.IsDensity (sigma r) ∧ HVZSPrecession.SeparableAcross j (S r) (sigma r)) ∧\n    rho = ∑ r, (p r : ℂ) • sigma r\n\n/-- Conjecture 3 of arXiv:2311.00806v2, with `j n` encoding twice the physical spin. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : ℕ), Odd K → 3 ≤ K → ∀ (N : ℕ), 2 ≤ N →\n    ∀ (j : Fin N → ℕ), (∀ n, 1 ≤ j n) →\n    ∀ (rho : Matrix (∀ n, Fin (j n + 1)) (∀ n, Fin (j n + 1)) ℂ),\n    HVZSPrecession.IsDensity rho →\n    HVZSPrecession.conjecturedThreshold K < (trace (rho * HVZSPrecession.ensembleQ j K)).re →\n    HVZSPrecession.SpinGME j rho\n",
+    "state": "preparing",
+    "target_digest": "4ed4b24ba0ff7be8c5c606e3fa84e619b49a5896ad5604f4f62acfd0ac88a963"
+  },
+  "target_id": "proposition"
+}
